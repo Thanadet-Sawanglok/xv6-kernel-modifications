@@ -75,6 +75,9 @@ runcmd(struct cmd *cmd)
     ecmd = (struct execcmd*)cmd;
     if(ecmd->argv[0] == 0)
       exit();
+    if(strcmp(ecmd->argv[0],"hello") == 0){
+      printf(1," hello, xv6 ");
+      exit();}
     exec(ecmd->argv[0], ecmd->argv);
     printf(2, "exec %s failed\n", ecmd->argv[0]);
     break;

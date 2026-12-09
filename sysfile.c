@@ -394,6 +394,30 @@ sys_chdir(void)
 }
 
 int
+sys_ls(void){
+  struct proc *curproc;
+  struct inode *dp;
+  struct dirent de;
+  uint  off;
+
+  curproc = myproc();
+  dp = curproc->cwd;
+
+  ilock(dp);
+  
+  for(off = 0; off < dp->size; off += sizeof(de)){
+    if(readi(dp, (char*)&de, off, sizeof(de)) != sizeof(de))
+      panic("ls read");
+    if(de.inum == 0)
+      continue; 
+    cprintf("%s\n", de.name);}
+  
+  iunlock(dp);
+  
+  return 0;	
+}
+
+int
 sys_exec(void)
 {
   char *path, *argv[MAXARG];

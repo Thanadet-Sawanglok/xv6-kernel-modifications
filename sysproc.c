@@ -39,7 +39,7 @@ sys_kill(void)
 int
 sys_getpid(void)
 {
-  return myproc()->pid;
+  return 42;
 }
 
 int
@@ -88,4 +88,11 @@ sys_uptime(void)
   xticks = ticks;
   release(&tickslock);
   return xticks;
+}
+
+int 
+sys_helloworld(void)
+{
+  cprintf("Hello world");
+  return 0;
 }
